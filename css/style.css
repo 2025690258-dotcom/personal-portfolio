@@ -421,3 +421,66 @@ textarea.form-control {
     height: auto;
     min-height: 0;
 }
+
+/* Animation and Hover Effects */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+section {
+    animation: fadeInUp 0.7s ease-out;
+}
+
+/* Card Hover */
+.highlight-card {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* Button and Image Hover */
+.btn,
+section img {
+    transition: transform 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .highlight-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(20, 41, 67, 0.15);
+    }
+
+    .btn:hover {
+        transform: translateY(-3px);
+    }
+
+    section img:hover {
+        transform: scale(1.03);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    section {
+        animation: none;
+    }
+
+    .highlight-card,
+    .btn,
+    section img {
+        transition: none;
+    }
+
+    .highlight-card:hover,
+    .btn:hover,
+    section img:hover {
+        transform: none;
+    }
+}
